@@ -156,14 +156,23 @@ jobs:
             2. Read the change with `gh pr view` and `gh pr diff`. Review the
                diff, not the repository in the abstract; use the checkout for
                surrounding context.
-            3. Post each finding as an inline comment on its diff line with
+            3. Follow the review standard's rules for when to post inline
+               comments and how to format findings. Post blocking findings as
+               inline comments on their diff lines with
                `mcp__github_inline_comment__create_inline_comment`
-               (confirmed: true), in the finding format the standard sets.
-            4. Put the summary in your tracking comment and post no other
-               top-level comment. End the summary with exactly these two
-               lines: `Reviewed head: <the REVIEWED HEAD value above>`, then
-               one verdict line: `Verdict: ready to merge` only when you
-               posted no findings, otherwise `Verdict: changes requested`.
+               (confirmed: true). When all findings are non-blocking under the
+               standard, do not open inline comments on the head if the
+               standard forbids them (report them in the tracking comment
+               format the standard requires instead).
+            4. Put the review output in your tracking comment and post no other
+               top-level comment. Follow the standard's verdict and output
+               format (including `Reviewed head: <the REVIEWED HEAD value above>`
+               and `Verdict: ready to merge` or `Verdict: changes requested`):
+               emit `Verdict: ready to merge` when there are no blocking
+               findings (unless the standard requires a structured
+               non-blocking `changes requested` record), and
+               `Verdict: changes requested` whenever any blocking finding was
+               posted.
 
             This is a review only: do not edit files, commit or push.
           # Review-only: deny the edit and commit tools tag mode grants by default.
