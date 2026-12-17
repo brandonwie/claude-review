@@ -156,23 +156,32 @@ jobs:
             2. Read the change with `gh pr view` and `gh pr diff`. Review the
                diff, not the repository in the abstract; use the checkout for
                surrounding context.
-            3. Follow the review standard's rules for when to post inline
-               comments and how to format findings. Post blocking findings as
-               inline comments on their diff lines with
+            3. Rate every finding first, then sort it as blocking or
+               non-blocking by the levels the standard says block. A finding
+               without a level, or one the standard does not let you sort, is
+               blocking. Post each blocking finding as an inline comment on
+               its diff line with
                `mcp__github_inline_comment__create_inline_comment`
-               (confirmed: true). When all findings are non-blocking under the
-               standard, do not open inline comments on the head if the
-               standard forbids them (report them in the tracking comment
-               format the standard requires instead).
+               (confirmed: true). Report non-blocking findings in your
+               tracking comment, and post no inline comment for them unless
+               the standard asks for one.
             4. Put the review output in your tracking comment and post no other
-               top-level comment. Follow the standard's verdict and output
-               format (including `Reviewed head: <the REVIEWED HEAD value above>`
-               and `Verdict: ready to merge` or `Verdict: changes requested`):
-               emit `Verdict: ready to merge` when there are no blocking
-               findings (unless the standard requires a structured
-               non-blocking `changes requested` record), and
-               `Verdict: changes requested` whenever any blocking finding was
-               posted.
+               top-level comment. Use the standard's format, with
+               `Reviewed head: <the REVIEWED HEAD value above>` and one verdict
+               line. The number of blocking findings alone decides the verdict:
+               - One or more: `Verdict: changes requested`.
+               - None, with or without non-blocking findings:
+                 `Verdict: ready to merge`, with any non-blocking findings as
+                 advisory notes in the standard's finding format. Never write
+                 `Verdict: changes requested` with prose findings here, also
+                 not to ask for a small fix or a follow-up issue. The one
+                 exception is a structured record that the standard defines for
+                 non-blocking findings: then the comment is exactly that
+                 record, with no text before or after it.
+            5. Before you finish, read your tracking comment again. If it says
+               `Verdict: changes requested`, has no blocking finding and is not
+               that exact record, change the verdict to
+               `Verdict: ready to merge`.
 
             This is a review only: do not edit files, commit or push.
           # Review-only: deny the edit and commit tools tag mode grants by default.
