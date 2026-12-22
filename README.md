@@ -1,7 +1,7 @@
 ---
 tags: [personal, reference]
 created: 2026-10-09
-updated: 2026-10-10
+updated: 2026-12-23
 status: active
 ---
 
@@ -27,6 +27,28 @@ flowchart LR
     W --> A["anthropics/claude-code-action (pinned SHA)"]
     A --> P["inline comments + tracking comment with verdict"]
 ```
+
+## What the review answers
+
+The review is a short last check before a merge. It answers one question: is it
+safe to merge this pull request now? `Verdict: ready to merge` means yes, with
+nobody reading the change again. `Verdict: changes requested` means that at
+least one finding blocks under the levels in the repository's `REVIEW.md`.
+
+It looks for bugs, security holes and data loss in the diff, then for harm from
+the merge itself:
+
+- what starts or changes on merge, such as a deploy, a release or a live reader
+  of the base branch
+- what a revert would not bring back
+- what must be in place first, such as a secret, a setting or another change
+- whether a test, check, guard or permission gets weaker
+- whether the change does what its description says, and nothing else that
+  matters
+
+It reports every blocking finding and at most three others. It does not replace
+a full review: do that before you ask for this check. The merge gate, not this
+review, checks conflicts, open threads and CI.
 
 ## Token routing
 
@@ -81,8 +103,9 @@ login: `op read '…' | scripts/sync-token.sh`, or `--dry-run` to list callers.
 1. Install the Claude GitHub App and store `CLAUDE_CODE_OAUTH_TOKEN` (see
    [Token routing](#token-routing)).
 2. Add `REVIEW.md` at the repository root: what reviewers report, what they
-   skip, the repository's invariants and its verification gates. It names no
-   tools, because every reviewer reads it.
+   skip, the repository's invariants and its verification gates. Say what a
+   merge does when the code does not show it, for example "`main` is live". It
+   names no tools, because every reviewer reads it.
 3. Add `.github/workflows/claude-code-review.yml`:
 
 ```yaml
